@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from sqlalchemy import create_engine, Column, Integer, String, Text, Float, DateTime, ForeignKey
+from sqlalchemy import create_engine, Column, Integer, String, Text, Float, DateTime, ForeignKey, JSON
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from app.core.config import settings
 
@@ -40,7 +40,7 @@ class TriageSession(Base):
     walk_complexity_score = Column(Float, default=0.0, nullable=False)
     complexity_risk = Column(String(32), default="none", nullable=False)
     # Stop progression tracking for bisection (stops 1..N), stored as JSON array.
-    stop_progression = Column(Text, default="[]", nullable=False)
+    stop_progression = Column(JSON, default="[]", nullable=False)
 
     symbols = relationship("SymbolRecord", back_populates="session", cascade="all, delete-orphan")
     audit_events = relationship("AuditLog", back_populates="session", cascade="all, delete-orphan")
