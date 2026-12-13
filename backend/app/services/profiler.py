@@ -69,7 +69,7 @@ _IMPLICATIONS_RE = r"(?P<num>[\d,]+(?:\.\d+)?)(?:\s*(?P<unit>[KMGkmg]))?\s+impli
 # `4,616 selects removed` / `selects eliminated` (numberless).
 # Also handles: `selects eliminated 4,616`, `eliminated 4,616 selects`, `500 selects were eliminated`,
 # `selects eliminated: 1,234`, `optimized 500 selects away`, `500 selects got removed`.
-_SELECTS_RE = r"(?P<num>[\d,]+)\s+selects?\s+(?:removed|eliminated|optimized|were\s+eliminated|got\s+removed)|(?:selects?\s+(?:removed|eliminated|optimized)\s+(?P<num2>[\d,]+))|(?:(?:removed|eliminated|optimized)\s+(?P<num3>[\d,]+)\s+selects?)|(?:selects?\s+(?:removed|eliminated|optimized)\s*:\s*(?P<num4>[\d,]+))|(?:(?:removed|eliminated|optimized)\s*:\s*(?P<num5>[\d,]+)\s+selects?)|(?:(?:removed|eliminated|optimized)\s+(?P<num6>[\d,]+)\s+selects?\s+away)"
+_SELECTS_RE = r"(?P<num>[\d,]+(?:\.\d+)?)(?:\s*(?P<unit>[KMGkmg]))?\s+selects?\s+(?:removed|eliminated|optimized|were\s+eliminated|got\s+removed)|(?:selects?\s+(?:removed|eliminated|optimized)\s+(?P<num2>[\d,]+(?:\.\d+)?))|(?:(?:removed|eliminated|optimized)\s+(?P<num3>[\d,]+(?:\.\d+)?)\s+selects?)|(?:selects?\s+(?:removed|eliminated|optimized)\s*:\s*(?P<num4>[\d,]+(?:\.\d+)?))|(?:(?:removed|eliminated|optimized)\s*:\s*(?P<num5>[\d,]+(?:\.\d+)?)\s+selects?)|(?:(?:removed|eliminated|optimized)\s+(?P<num6>[\d,]+(?:\.\d+)?)\s+selects?\s+away)"
 
 
 def extract_profiler_counters(trace_text: str) -> Dict[str, Optional[float]]:
